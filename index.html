@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Time Journal Instrument</title>
+<style>
+  body {
+    margin: 0;
+    padding: 20px;
+    font-family: Courier;
+  }
+  #grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 20px;
+  }
+  .entry {
+    cursor: pointer;
+  }
+  .entry:hover {
+    color: rgb(144, 36, 149);
+  }
+  .text {
+    visibility: hidden;
+  }
+  .entry:hover .text {
+    visibility: visible;
+  }
+</style>
+</head>
+<body>
+
+<p>time journal instrument: based on my daily one-line journal entries about time</p>
+<div id="grid"></div>
+
+<script>
+  const entries = [
+    ["01/28", "I was late to class by 10 minutes."],
+    ["01/29", "I came to class right on time."],
+    ["01/30", "I spent time with friends"],
+    ["01/31", "I had alone time around the city."],
+    ["02/01", "My pizza arrived in 50 minutes."],
+    ["02/02", "Without events there's no time."],
+    ["02/03", "I had no class"],
+    ["02/04", "I was on tiktok for 2 hours."],
+    ["02/05", "I listened to my playlist 2+ hours"],
+    ["02/06", "I slept for 11 hours."],
+    ["02/07", "Time passed slow today or felt."],
+    ["02/08", "I visited the Met for two hours"],
+    ["02/09", "I was awake at 07:13"],
+    ["02/10", "I had no class"],
+    ["02/11", "I went through archival"],
+    ["02/12", "I worked at the library til 9pm"],
+    ["02/13", "I got email reply after 10 days"],
+    ["02/14", "I took photo of stranger's jacket at 15:27"],
+    ["02/15", "I was awake until 6 am."],
+    ["02/16", "Tiramisu time"],
+    ["02/17", "Happy Tsagaan Sar!"],
+    ["02/18", "I went back to 1982 in time through photos"],
+    ["02/19", "got reply from my fav artist at 17:33"],
+    ["02/20", "I did my laundry at 2am"],
+    ["02/21", "spent time with my friends."],
+    ["02/22", "walked in snow storm."],
+    ["02/23", "woke up past 12 for the first time in forever"],
+    ["02/24", "i poked holes into a paper for hours"],
+    ["02/25", "presentation on generations (1921-2011)"],
+    ["02/26", "library until 9pm"],
+    ["02/27", "photo from 2024"],
+    ["02/28", "personality match"],
+    ["02/29", "zero memory / time"],
+    ["03/01", "home all day"],
+    ["03/02", "new artist music for 6 time"],
+    ["03/03", "0:30 second of rain video."],
+    ["03/04", "dining hall for one hour"],
+    ["03/05", "blind, deaf, mute for 2 hours"],
+    ["03/06", "no time documentation"],
+    ["03/07", "Body stuck between past & future."],
+    ["03/08", "Time spent cutting zine about time."],
+    ["03/09", "Redness appearing on my wrist"],
+    ["03/10", "Discovering a song from 2024 => graduation"],
+    ["03/11", "Turning time back by sewing the peel back"],
+    ["03/12", "Last time before spring break."],
+    ["03/13", "No time outside"],
+    ["03/14", "Silverwares from different time."],
+    ["03/15", "Reconnecting with old friend."],
+    ["03/16", "Reversing time by 3 hours."],
+    ["03/17", "Sun setting"],
+    ["03/18", "Losing my phone for 8 min"],
+    ["03/19", "Browsing through antique collection."],
+    ["03/20", "Thrifting ; second life"],
+    ["03/21", "Returning to 3 hours into the future"],
+    ["03/22", "Missing Time"],
+    ["03/23", "Studying history"],
+    ["03/24", "Yearning same feeling from past"],
+    ["03/25", "Live show of songs from years ago"],
+    ["03/26", "Like last summer"],
+    ["03/27", "Connecting through wire with past."],
+    ["03/28", "Super cut"],
+    ["03/29", "Time passage on fruit peel."],
+    ["03/30", "Ice melting on palm."],
+    ["03/31", "Reading"],
+    ["04/01", "Memory in Architecture"],
+    ["04/02", "Books connecting time."],
+    ["04/03", "A song that wasn't sang for 10 years"],
+    ["04/04", "Bubbles popping in different time"],
+    ["04/05", "Lost watch of 5 months"],
+    ["04/06", "Wearing clothes that traveled time/body"],
+    ["04/07", "My long black hair ; Janice"],
+    ["04/08", "Muffin getting eaten"],
+    ["04/09", "Reflecting on my memory"],
+    ["04/10", "Time effort unvalued"],
+    ["04/11", "Time passing quick with certain people."],
+    ["04/12", "In between yesterday & tomorrow."]
+  ];
+
+  const noteFiles = [
+    "guitar_E2_very-long_forte_normal.mp3",
+    "guitar_E2_very-long_piano_normal.mp3",
+    "guitar_F2_very-long_forte_normal.mp3",
+    "guitar_F2_very-long_piano_normal.mp3",
+    "guitar_A2_very-long_forte_normal.mp3",
+    "guitar_A2_very-long_piano_normal.mp3",
+    "guitar_As2_very-long_forte_normal.mp3",
+    "guitar_As2_very-long_piano_normal.mp3",
+    "guitar_B2_very-long_forte_normal.mp3",
+    "guitar_B2_very-long_piano_normal.mp3",
+
+    "guitar_C3_very-long_forte_normal.mp3",
+    "guitar_C3_very-long_piano_normal.mp3",
+    "guitar_Cs3_very-long_forte_normal.mp3",
+    "guitar_Cs3_very-long_piano_normal.mp3",
+    "guitar_D3_very-long_forte_normal.mp3",
+    "guitar_D3_very-long_piano_normal.mp3",
+    "guitar_Ds3_very-long_forte_normal.mp3",
+    "guitar_Ds3_very-long_piano_normal.mp3",
+    "guitar_E3_very-long_forte_harmonics.mp3",
+    "guitar_E3_very-long_forte_normal.mp3",
+    "guitar_E3_very-long_pianissimo_harmonics.mp3",
+    "guitar_E3_very-long_piano_normal.mp3",
+    "guitar_F3_very-long_forte_normal.mp3",
+    "guitar_F3_very-long_piano_normal.mp3",
+    "guitar_A3_very-long_forte_harmonics.mp3",
+    "guitar_A3_very-long_forte_normal.mp3",
+    "guitar_A3_very-long_pianissimo_harmonics.mp3",
+    "guitar_A3_very-long_piano_harmonics.mp3",
+    "guitar_A3_very-long_piano_normal.mp3",
+    "guitar_As3_very-long_forte_normal.mp3",
+    "guitar_As3_very-long_piano_normal.mp3",
+    "guitar_B3_very-long_forte_normal.mp3",
+    "guitar_B3_very-long_piano_harmonics.mp3",
+    "guitar_B3_very-long_piano_normal.mp3",
+
+    "guitar_C4_very-long_forte_normal.mp3",
+    "guitar_C4_very-long_piano_harmonics.mp3",
+    "guitar_Cs4_very-long_forte_normal.mp3",
+    "guitar_D4_very-long_forte_harmonics.mp3",
+    "guitar_D4_very-long_forte_normal.mp3",
+    "guitar_D4_very-long_pianissimo_harmonics.mp3",
+    "guitar_D4_very-long_piano_normal.mp3",
+    "guitar_Ds4_very-long_forte_normal.mp3",
+    "guitar_Ds4_very-long_piano_harmonics.mp3",
+    "guitar_Ds4_very-long_piano_normal.mp3",
+    "guitar_E4_very-long_forte_harmonics.mp3",
+    "guitar_E4_very-long_forte_normal.mp3",
+    "guitar_E4_very-long_piano_harmonics.mp3",
+    "guitar_E4_very-long_piano_normal.mp3",
+    "guitar_F4_very-long_forte_normal.mp3",
+    "guitar_A4_very-long_forte_harmonics.mp3",
+    "guitar_A4_very-long_forte_normal.mp3",
+    "guitar_A4_very-long_piano_harmonics.mp3",
+    "guitar_A4_very-long_piano_normal.mp3",
+    "guitar_As4_very-long_forte_normal.mp3",
+    "guitar_As4_very-long_piano_normal.mp3",
+    "guitar_B4_very-long_forte_harmonics.mp3",
+    "guitar_B4_very-long_forte_normal.mp3",
+    "guitar_B4_very-long_pianissimo_harmonics.mp3",
+    "guitar_B4_very-long_piano_normal.mp3",
+
+    "guitar_C5_very-long_piano_harmonics.mp3",
+    "guitar_D5_very-long_forte_harmonics.mp3",
+    "guitar_D5_very-long_forte_normal.mp3",
+    "guitar_D5_very-long_piano_harmonics.mp3",
+    "guitar_D5_very-long_piano_normal.mp3",
+    "guitar_Ds5_very-long_forte_normal.mp3",
+    "guitar_Ds5_very-long_piano_normal.mp3",
+    "guitar_E5_very-long_forte_harmonics.mp3",
+    "guitar_E5_very-long_forte_normal.mp3",
+    "guitar_E5_very-long_pianissimo_harmonics.mp3",
+    "guitar_E5_very-long_piano_harmonics.mp3",
+    "guitar_E5_very-long_piano_normal.mp3",
+    "guitar_B5_very-long_forte_harmonics.mp3",
+    "guitar_B5_very-long_piano_harmonics.mp3",
+
+    "guitar_C6_very-long_piano_normal.mp3",
+    "guitar_E6_very-long_forte_harmonics.mp3",
+    "guitar_E6_very-long_piano_harmonics.mp3"
+  ];
+
+  const notes = noteFiles.map(function (file) {
+    return new Audio("guitar/" + file);
+  });
+
+  const grid = document.getElementById("grid");
+
+  entries.forEach(function (entry, i) {
+    const date = entry[0];
+    const text = entry[1];
+
+    const div = document.createElement("div");
+    div.className = "entry";
+    const dateSpan = document.createElement("span");
+    dateSpan.className = "date";
+    dateSpan.textContent = date + " ";
+
+    const textSpan = document.createElement("span");
+    textSpan.className = "text";
+    textSpan.textContent = text;
+
+    div.appendChild(dateSpan);
+    div.appendChild(textSpan);
+
+    const note = notes[i % notes.length];
+
+    div.addEventListener("mouseenter", function () {
+      note.currentTime = 0;  
+      note.play();
+    });
+
+    grid.appendChild(div);
+  });
+</script>
+
+</body>
+</html>
